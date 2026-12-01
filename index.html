@@ -191,6 +191,19 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
     <div class="note">La pestaña «Menús de producto (avanzado)» de la ficha es solo para administradores; el catálogo que se usa en el día a día es el de la pestaña «Menús».</div>
   </div>
 
+  <div class="step long">
+    <h3>A10. Agencias, restaurantes y su moneda en Contactos</h3>
+    <p class="where">Contactos → ficha → casillas <b>Es agencia</b> y <b>Es restaurante</b> · justo debajo: <b>Zona</b> y <b>Zonas cercanas</b> · pestaña <b>Restaurante</b> → <b>Moneda</b></p>
+    <ul>
+      <li><strong>Es agencia:</strong> igual que «Es restaurante». Marca a los clientes que son agencias (las ~1.100 del CRM antiguo ya vienen marcadas). Una ficha es agencia <em>o</em> restaurante, nunca las dos cosas. El <strong>contacto del presupuesto</strong> solo deja elegir agencias (o los contactos de una agencia); los restaurantes ya no salen ahí. En Contactos hay filtros <strong>Es agencia</strong> y <strong>Es restaurante</strong>; se pueden guardar como favoritos para que abran por defecto.</li>
+      <li><strong>Moneda del restaurante:</strong> sale sola del <strong>país</strong> de la ficha (Polonia → PLN, Turquía → TRY, Reino Unido → GBP…) y se recalcula si cambias el país. Se puede corregir a mano; si la ficha no tiene país, se conserva la que tenga. Al cambiarla, los menús del restaurante se vuelven a pasar a euros con el cambio nuevo.</li>
+      <li><strong>Zona:</strong> es de Restagrup, texto libre. Escribe lo que pide la agencia («a la salida del Rey León», «Centro», «cerca del puerto»). Si está vacía, el sistema puede rellenarla con el barrio (OpenStreetMap, gratis, sin confirmar), pero <strong>nunca pisa lo que hayas escrito</strong>.</li>
+      <li><strong>Zonas cercanas:</strong> indicaciones de dónde cae el restaurante, para encontrarlo cuando la agencia pide «cerca de…» («Junto museo Guggenheim», «A 5 minutos de la Puerta de Alcalá», «Centro · Cerca de la catedral»). Es texto libre y se puede editar. Las fichas que venían del CRM antiguo ya traen aquí lo que escribían en <em>zona</em>, <em>zona complementaria</em> y <em>entorno</em>. Si está vacío, el sistema puede sugerir el barrio y hasta 3 sitios turísticos a menos de 600 m (OpenStreetMap, sin confirmar); <strong>nunca pisa lo que ya hay escrito</strong>. Para pedirlo a mano: en la lista de Contactos, marca los restaurantes → <b>Acciones</b> → <b>Completar zonas cercanas</b> (hasta 50 de una vez).</li>
+      </ul>
+    <img src="capturas/m01-ficha-pais-moneda.png" loading="lazy">
+    <img src="capturas/m01-zonas-cercanas.png" loading="lazy">
+  </div>
+
   <div class="step">
     <h3>A7. Baremos de precio estimado <span class="dev">Solo en desarrollo</span></h3>
     <p class="where">Restagrup → <b>Baremos de precio estimado</b></p>
@@ -221,7 +234,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
       <tr><td>Pedir el pago (días antes del servicio)</td><td>Fecha en que se pide el pago a la agencia (7 por defecto).</td></tr>
       <tr><td>Avisar si no hay pago (horas antes)</td><td>Fecha del aviso urgente si sigue sin pago (72 h).</td></tr>
       <tr><td>Pagar a los restaurantes (horas antes)</td><td>Fecha límite para pagar a los restaurantes (48 h).</td></tr>
-      <tr><td>Comensales finales (horas laborables antes)</td><td>Cuándo hay que tener el número definitivo (48 h).</td></tr>
+      <tr><td>Cambios de comensales (horas antes)</td><td>Hasta cuándo la agencia puede cambiar el número de comensales (72 h). Pasado ese plazo se cobra el 100 % de los gastos de gestión; el texto sale en el presupuesto y en la confirmación.</td></tr>
       <tr><td>Facturar (días máx. tras el último servicio)</td><td>Fecha límite para facturar (7 días).</td></tr>
       <tr><td>Texto: pedir el pago · Texto: recordatorio urgente</td><td>Mensajes que se copian a cada presupuesto y se pueden editar allí.</td></tr>
     </table>
@@ -290,6 +303,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step">
     <h3>1.6 Pasar de fase y cortafuegos <span class="dev">Solo en desarrollo</span></h3>
+    <div class="note"><strong>Indicador de fase:</strong> en la cabecera de la petición, un recuadro con borde muestra en qué fase está y su número de documento: <em>«Petición · Documento PET202612-63439»</em>, <em>«Expediente · Documento EXP…»</em>.</div>
     <p class="where">Lead → botones <b>Pasar a presupuesto</b> · <b>Pasar a expediente</b> · <b>Cerrar expediente</b></p>
     <p>
       Pasar de fase manualmente dispara las comprobaciones del cortafuegos (E5): por ejemplo, para pasar a Presupuesto la agencia debe tener contacto, cada servicio ciudad, fecha y comensales y debe haber un restaurante que ofrecer.
@@ -329,7 +343,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
     <ul>
       <li><strong>Interesado</strong> marca el candidato como posible; <strong>Descartar</strong> lo aparta de la lista de candidatos.</li>
       <li><strong>👍 Nos gustó · ➖ Neutral · 👎 No repetir</strong> guardan una valoración interna <strong>en la ficha del restaurante</strong>, que se conserva para futuras búsquedas.</li>
-      <li><strong>Añadir como contacto</strong> guarda en Odoo un restaurante que solo estaba en Google.</li>
+      <li><strong>Añadir como contacto</strong> guarda en Odoo un restaurante que solo estaba en Google, <strong>con los datos útiles de Google</strong>: el nombre tal cual lo ves en la tarjeta, la <strong>web</strong>, el <strong>enlace a Google Maps</strong>, el <strong>barrio</strong>, el <strong>horario</strong> (anotado en el historial como «sin confirmar»), el <strong>país</strong> (y con él la <strong>moneda</strong>) y un aviso si Google lo da por cerrado. Si el restaurante ya existía en Odoo, solo se rellenan los campos vacíos: nunca se pisa lo escrito. Se puede añadir y registrar el menú en el mismo paso.</li>
     </ul>
     <img src="capturas/s30-12-valoracion-ya-trabajado.jpg" loading="lazy">
   </div>
@@ -378,7 +392,9 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
     <p class="where">Tarjeta → <b>Confirmar presupuesto</b> · <b>Registrar presupuesto</b> · Búsqueda → pestaña <b>Presupuestos</b></p>
     <ul>
       <li><strong>Confirmar presupuesto</strong> (un clic) da por bueno el importe propuesto por la IA, tras leer la conversación. Cada confirmación o corrección queda en el registro de IA.</li>
-      <li><strong>Registrar presupuesto</strong> abre un diálogo para escribir importe y notas a mano (si la respuesta llegó por teléfono o WhatsApp). Pega el texto y pulsa <strong>Extraer con IA</strong> para que proponga importe y notas; revisa y pulsa <strong>Registrar</strong>.</li>
+      <li><strong>Registrar presupuesto</strong> abre un diálogo para escribir importe y notas a mano (si la respuesta llegó por teléfono o WhatsApp). Pega el texto y pulsa <strong>Leer y guardar el menú</strong> para que la IA proponga importe, platos y notas y los guarde como menú del restaurante; revisa y pulsa <strong>Registrar</strong>. Si solo sabes el precio, escríbelo en el paso 2: también se crea el menú.</li>
+      <li><strong>El restaurante tiene que existir como contacto.</strong> Si pulsas Registrar sin ficha, Odoo pregunta <em>«¿crear el contacto y el menú?»</em>; así nunca queda un menú «en el limbo» sin restaurante.</li>
+      <li><strong>Restaurantes de otra moneda:</strong> el precio que escribes en el diálogo (en euros) se guarda como menú en la moneda del restaurante, con el cambio del día, y el diálogo muestra los dos importes (ver E7).</li>
       <li>La pestaña <strong>Presupuestos</strong> lista <strong>solo</strong> los restaurantes con presupuesto, del más barato al más caro, con el importe del restaurante, el <strong>precio al cliente</strong> (con margen), la fecha de recepción y las notas; desde ahí se puede Confirmar, Elegir o abrir la conversación.</li>
     </ul>
     <img src="capturas/o01-02-pestana-presupuestos.jpg" loading="lazy">
@@ -457,8 +473,9 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
   <div class="step">
     <h3>4.5 Imprimir la propuesta</h3>
     <p class="where">Presupuesto → <b>Imprimir propuesta</b></p>
-    <p>Genera un PDF agrupado por restaurante, listo para mandar al cliente final, con las líneas marcadas «Incluir en propuesta». Es el informe «Propuesta de restaurantes». No muestra la nota de margen ni agrupa por evento (ver E6).</p>
+    <p>Genera un PDF agrupado por restaurante, listo para mandar al cliente final, con las líneas marcadas «Incluir en propuesta». Es el informe «Propuesta de restaurantes». No muestra la nota de margen ni agrupa por evento (ver E6). El <strong>número de documento</strong> de la cabecera depende de la fase: <code>PET…</code> (petición), <code>PRE…</code> (presupuesto) o <code>EXP…</code> (expediente), con el mismo número de base y un sufijo <code>-N</code> en los documentos que cuelgan de la petición. Si el restaurante cobra en otra moneda, bajo el precio en euros aparece <strong>«≈ 150,00 zł»</strong> con el símbolo de su moneda.</p>
     <img src="capturas/s30-26-propuesta-agencia-pdf.jpg" loading="lazy">
+    <img src="capturas/m01-propuesta-pdf-moneda-local.png" loading="lazy">
   </div>
 
   <div class="step">
@@ -520,7 +537,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
       En <strong>Plazos de pago</strong> del presupuesto se calculan las fechas: pedir el pago, aviso si no hay pago, pagar a restaurantes y facturar antes de (según A9), con los textos editables. <strong>Pagos pendientes</strong> lista los pedidos
       confirmados sin cobrar por fecha del primer servicio. Al <strong>marcar como pagado</strong> (con fecha de pago) se habilita el <strong>bono de agencia</strong>, con el sello PAGADO y <strong>sin ningún precio</strong>; es el documento que viaja con el grupo.
       «Desmarcar pago» lo revierte. En «Observaciones» se anota lo que debe salir en la confirmación.
-    </p>
+      <strong>Pago a cada restaurante:</strong> en su ficha (pestaña Restaurante) hay dos datos. <em>Condición de pago</em>: la habitual, pago inmediato o con señal (y su %). <em>Pagar con antelación (horas)</em>: cuántas horas antes del servicio se le paga; <code>0</code> usa la general de Ajustes (48 h), <code>72</code> son tres días y <code>168</code> una semana. Ese plazo manda en la fecha «Toca pagar el» y en el texto del aviso de pago de <strong>Pagos a restaurantes</strong>, que además enseña el total y lo que queda por pagar en la moneda del restaurante.</p>
     <img src="capturas/o14-venta-pagada-plazos.jpg" loading="lazy">
     <img src="capturas/o14-pagos-pendientes.jpg" loading="lazy">
     <img src="capturas/demo-20-bono-pagado.png" loading="lazy">
@@ -561,6 +578,12 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
   <div class="step long">
     <h3>6.4 Avisar a los restaurantes de un grupo</h3>
     <p class="where">Lead → <b>Avisar a restaurantes</b> · Restagrup → <b>Avisos enviados</b></p>
+    <div class="note">
+      <strong>Para qué sirve:</strong> cualquier aviso general a los restaurantes de un grupo ya cerrado, sin tocar el
+      presupuesto. Por ejemplo: <em>«Finalmente son 40 comensales»</em>, <em>«Hay dos celíacos y un alérgico al
+      marisco»</em> o <em>«El contacto del guía es Pedro, 600 000 000»</em>. Se escribe una vez y sale a todos los
+      restaurantes marcados.
+    </div>
     <p>
       El asistente lista los restaurantes del grupo (uno por evento elegido) con su evento, si tienen email y <strong>por qué hilo sale</strong> (la hoja de servicio o, si no hay, la petición de presupuesto). Marca a quién avisar, elige una
       <strong>plantilla</strong> o escribe <strong>texto libre</strong>, y pulsa <strong>Enviar avisos</strong>. Las variables se rellenan solas para cada restaurante. <strong>La agencia no recibe nada.</strong>
@@ -752,6 +775,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
       <tr><th>Bloque</th><th>Campos</th></tr>
       <tr><td>General</td><td>Es restaurante · Ya hemos trabajado con este restaurante (calculado desde hojas de servicio reales) · Valoración interna (Nos gustó / Neutral / No repetir) · Notas internas · Tipo de cocina · Nivel de precio · Apto corporativo / escolar / familiar · Contacto directo · Datos de Google (Place ID, rating, nº de reseñas)</td></tr>
       <tr><td>Datos de grupo</td><td>Aforo (grupos) · Parking de autobús · Día de cierre · Idioma · Gratuidades · Responsable de grupos · Móvil del responsable · Canal preferido (Email / WhatsApp) · Cuenta bancaria · «Ficha incompleta · faltan…»</td></tr>
+      <tr><td>Ubicación y moneda</td><td>Moneda (según el país) · Zona (propia de Restagrup) · Zonas cercanas (notas de dónde cae) · Ubicación (Centro / Alrededores / Carretera) · Enlace a Google Maps · Condición de pago · Pagar con antelación (horas)</td></tr>
       <tr><td>Margen</td><td>Margen propio (casilla) y Margen de beneficio (%)</td></tr>
       <tr><td>Menús</td><td>Menús del restaurante y su número. Hojas de servicio (pedidos de compra) del restaurante.</td></tr>
     </table>
@@ -810,6 +834,29 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
       <tr><td>Enviar la propuesta a la agencia <em>(revisión)</em></td><td>Revisar restaurantes, precios y condiciones</td></tr>
       <tr><td>Escribir al restaurante <em>(revisión)</em></td><td>Revisar a qué restaurante y con qué texto se escribe (avisos, cambios y reenvíos)</td></tr>
     </table>
+  </div>
+
+  <div class="step long">
+    <h3>E7. Restaurantes que cobran en otra moneda: dónde se ven los dos importes</h3>
+    <p>Regla: <strong>siempre que el restaurante cobre en una moneda distinta del euro, donde se vea un precio salen los dos importes</strong>, el de la moneda local con su símbolo (zł, ₺, £…) y el equivalente en euros. Los restaurantes en euros no cambian. La conversión es <strong>automática</strong> con el cambio del Banco Central Europeo (se guarda y se actualiza a diario); no hace falta pulsar nada. Si el BCE no responde, el menú se guarda igual y el botón <strong>Convertir a euros</strong> sirve para reintentarlo.</p>
+    <table>
+      <tr><th>Pantalla o documento</th><th>Qué se ve</th></tr>
+      <tr><td>Menú del restaurante (ficha y lista de menús)</td><td>Coste en su moneda con símbolo · Coste (€) · Precio de venta (€)</td></tr>
+      <tr><td>Buscador: tarjeta, tabla y pestaña Presupuestos</td><td>Agencia (€) y (su moneda) · Restaurante (€) y (su moneda)</td></tr>
+      <tr><td>Diálogo «Registrar menú»</td><td>Precio del restaurante y precio a la agencia en las dos monedas</td></tr>
+      <tr><td>Pestaña Propuesta de la petición</td><td>Las cuatro columnas anteriores</td></tr>
+      <tr><td>Propuesta PDF, portal de la agencia y opciones orientativas</td><td>Precio a la agencia en € y debajo «≈ importe en su moneda». <em>Si la agencia no ve el nombre del restaurante, tampoco ve la moneda.</em></td></tr>
+      <tr><td>Presupuesto de venta (PDF)</td><td>«PRECIO NETO: 36,58 € (≈ 150,00 zł) por persona»</td></tr>
+      <tr><td>Hoja del evento, asistentes de menús, correos pendientes</td><td>Columna «su moneda» junto a cada precio</td></tr>
+      <tr><td>Pagos a restaurantes</td><td>Total y «Queda por pagar» también en su moneda</td></tr>
+      <tr><td>Historial y resúmenes de correo</td><td>«29,26 €/pers. (1.170,40 € el grupo) · 120,00 zł/pers.»</td></tr>
+      <tr><td>Hoja del restaurante (PDF)</td><td>Ya llevaba «En su moneda»</td></tr>
+    </table>
+    <img src="capturas/m01-menus-dos-monedas.png" loading="lazy">
+    <img src="capturas/m01-tarjeta-dos-monedas.png" loading="lazy" style="max-width:340px">
+    <img src="capturas/m01-presupuestos-dos-monedas.png" loading="lazy">
+    <img src="capturas/m01-propuesta-dos-monedas.png" loading="lazy">
+    <div class="note">Dónde <strong>no</strong> hay moneda local: los totales de toda la petición (varios restaurantes pueden cobrar en monedas distintas) y los documentos de la agencia ya firmados, que van siempre en euros porque la agencia paga en euros.</div>
   </div>
 
   <div class="step long">
