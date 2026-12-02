@@ -104,7 +104,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
   <div class="step">
     <h3>Entrar en Odoo</h3>
     <p class="where">Panel de aplicaciones → <b>Restagrup</b></p>
-    <p>Inicia sesión. En el panel aparece <strong>Restagrup</strong> junto al resto de módulos (CRM, Ventas, Contactos…). Su menú superior da acceso a todo lo que se describe aquí.</p>
+    <p>Inicia sesión. En el panel aparece <strong>Restagrup</strong> junto al resto de módulos (CRM, Ventas, Contactos…). Su menú superior, agrupado en desplegables (<strong>Gestión</strong>, <strong>Contactos</strong>, <strong>Pagos</strong>, <strong>Correos</strong>, <strong>Estadísticas</strong> y <strong>Configuración</strong>), da acceso a todo lo que se describe aquí.</p>
     <img src="capturas/s30-01-home-apps.jpg" loading="lazy">
   </div>
 </div>
@@ -119,7 +119,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
     <table>
       <tr><th>Ajuste</th><th>Para qué sirve</th></tr>
       <tr><td>Google Places API Key</td><td>Permite que el buscador traiga restaurantes nuevos por ciudad. Una vez guardada se muestra oculta.</td></tr>
-      <tr><td>Orden de proveedores IA · Groq API Key · Gemini API Key</td><td>Qué IA se usa (por defecto <code>groq,gemini</code>) y sus claves. Para leer correos, clasificarlos y proponer importes. Sin claves, todo funciona a mano.</td></tr>
+      <tr><td>Orden de proveedores IA · Groq API Key · Gemini API Key · Gemini Model</td><td>Qué IA se usa (por defecto <code>groq,gemini</code>) y sus claves. Si la primera falla (por ejemplo, límite de peticiones), pasa a la siguiente. Para Gemini conviene un modelo <em>Flash Lite</em> (<code>restagrup.gemini_model</code>, p. ej. <code>gemini-3.5-flash-lite</code>): el modelo por defecto tiene un límite gratuito muy bajo. Para leer correos, clasificarlos y proponer importes. Sin claves, todo funciona a mano.</td></tr>
       <tr><td>Margen por defecto (%)</td><td>Lo que Restagrup suma al precio del restaurante (20 % por defecto). Con 0, el presupuesto sale a coste. Se aplica al crear el presupuesto de venta y queda congelado en cada línea.</td></tr>
       <tr><td>Modo de envíos automáticos</td><td><em>Con aprobación</em> (por defecto): los correos que genera el sistema esperan en «Pendientes de aprobar». <em>Automático</em>: salen solos.</td></tr>
       <tr><td>Clasificación de correos entrantes</td><td>Activada: la IA clasifica cada correo del buzón central antes de crear nada (B1). Desactivada: todo correo crea un lead.</td></tr>
@@ -165,7 +165,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step">
     <h3>A5. Listas ampliables: tipos de evento, motivos de cancelación y plantillas de aviso</h3>
-    <p class="where">Restagrup → <b>Tipos de evento</b> · <b>Motivos de cancelación</b> · <b>Plantillas de aviso</b></p>
+    <p class="where">Restagrup → <b>Configuración</b> → <b>Tipos de servicio</b> · <b>Motivos de cancelación</b> · <b>Plantillas de aviso</b></p>
     <ul>
       <li><strong>Tipos de evento</strong> (Nuevo): vienen Desayuno, Aperitivo, Comida, Cena, Coffee break y Otro.</li>
       <li><strong>Motivos de cancelación</strong> (Nuevo): vienen «El restaurante no puede», «Sustituido por otro más barato», «Sustituido por otro mejor» y «Otro».</li>
@@ -176,7 +176,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step long">
     <h3>A6. Alta de restaurantes y de sus menús</h3>
-    <p class="where">Restagrup → <b>Restaurantes</b> y <b>Menús</b></p>
+    <p class="where">Restagrup → <b>Contactos</b> → <b>Restaurantes</b> y <b>Menús</b></p>
     <p>
       Un restaurante es un contacto marcado <strong>«Es restaurante»</strong>. Su ficha se rellena en la pestaña <strong>Restaurante</strong> (ver E2): datos generales, aptitud, <strong>Datos de grupo</strong> y margen propio.
       Los restaurantes que encuentra Google se pueden guardar desde la tarjeta con <strong>Añadir como contacto</strong>.
@@ -199,6 +199,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
       <li><strong>Moneda del restaurante:</strong> sale sola del <strong>país</strong> de la ficha (Polonia → PLN, Turquía → TRY, Reino Unido → GBP…) y se recalcula si cambias el país. Se puede corregir a mano; si la ficha no tiene país, se conserva la que tenga. Al cambiarla, los menús del restaurante se vuelven a pasar a euros con el cambio nuevo.</li>
       <li><strong>Zona:</strong> es de Restagrup, texto libre. Escribe lo que pide la agencia («a la salida del Rey León», «Centro», «cerca del puerto»). Si está vacía, el sistema puede rellenarla con el barrio (OpenStreetMap, gratis, sin confirmar), pero <strong>nunca pisa lo que hayas escrito</strong>.</li>
       <li><strong>Zonas cercanas:</strong> indicaciones de dónde cae el restaurante, para encontrarlo cuando la agencia pide «cerca de…» («Junto museo Guggenheim», «A 5 minutos de la Puerta de Alcalá», «Centro · Cerca de la catedral»). Es texto libre y se puede editar. Las fichas que venían del CRM antiguo ya traen aquí lo que escribían en <em>zona</em>, <em>zona complementaria</em> y <em>entorno</em>. Si está vacío, el sistema puede sugerir el barrio y hasta 3 sitios turísticos a menos de 600 m (OpenStreetMap, sin confirmar); <strong>nunca pisa lo que ya hay escrito</strong>. Para pedirlo a mano: en la lista de Contactos, marca los restaurantes → <b>Acciones</b> → <b>Completar zonas cercanas</b> (hasta 50 de una vez).</li>
+      <li><strong>Web y horario:</strong> si el restaurante no tiene web pero sí un correo con dominio propio (no Gmail, Hotmail…), el sistema deduce la web de ese dominio, comprueba que responde y la guarda con una nota «Web deducida del correo… sin confirmar». Después lee el horario de la web, primero de sus datos estructurados y, si no hay, con la IA, y lo anota «sin confirmar». <strong>Nunca pisa un horario que hayas escrito</strong>. Un horario sin ninguna cifra («Lunes a domingo») se descarta y se deja vacío. Corrige a mano lo que no sea correcto.</li>
       </ul>
     <img src="capturas/m01-ficha-pais-moneda.png" loading="lazy">
     <img src="capturas/m01-zonas-cercanas.png" loading="lazy">
@@ -206,7 +207,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step">
     <h3>A7. Baremos de precio estimado <span class="dev">Solo en desarrollo</span></h3>
-    <p class="where">Restagrup → <b>Baremos de precio estimado</b></p>
+    <p class="where">Restagrup → <b>Configuración</b> → <b>Baremos de precio estimado</b></p>
     <p>
       Cuando la agencia no da presupuesto, el evento muestra un precio por persona «Estimado» tomado de estos baremos. Cada baremo tiene tipo de evento, <strong>público</strong> (adultos, estudiantes, deportistas),
       <strong>día</strong> (cualquier día, entre semana, fin de semana), <strong>ciudad</strong> (opcional) y precio por persona con IVA. Una ciudad concreta tiene preferencia sobre el baremo general. Son orientativos: edítalos,
@@ -217,7 +218,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step">
     <h3>A8. Cortafuegos <span class="dev">Solo en desarrollo</span></h3>
-    <p class="where">Restagrup → <b>Cortafuegos</b></p>
+    <p class="where">Restagrup → <b>Configuración</b> → <b>Cortafuegos</b></p>
     <p>
       Cada fila es una comprobación que hace Odoo antes de un paso importante (la lista completa está en E5). Para cada una decides si está <strong>activa</strong> y qué pasa si falla:
       <strong>Avisar y consultar</strong> (muestra el aviso y permite «Continuar de todos modos») o <strong>Impedir</strong>. Dos son <strong>puntos de revisión</strong> y nunca bloquean (B4 y 6.6).
@@ -254,7 +255,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step">
     <h3>1.1 Llega el correo de la agencia</h3>
-    <p class="where">Restagrup → <b>Peticiones</b> (o CRM)</p>
+    <p class="where">Restagrup → <b>Gestión</b> → <b>Peticiones</b> (o CRM)</p>
     <p>
       Con la clasificación activada, la IA lee cada correo del buzón central <strong>antes</strong> de crear nada y lo clasifica como: <em>petición nueva</em>, <em>cambio de un grupo</em>,
       <em>respuesta de agencia</em>, <em>factura</em>, <em>incidencia</em> u <em>otro</em>. <strong>Solo las peticiones nuevas crean un lead</strong> (y ante la duda, se trata como petición nueva).
@@ -403,7 +404,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step">
     <h3>3.4 Restaurantes que no responden</h3>
-    <p class="where">Tarjeta → <b>Reenviar petición</b> · Restagrup → <b>Pendientes de aprobar</b></p>
+    <p class="where">Tarjeta → <b>Reenviar petición</b> · Restagrup → <b>Correos</b> → <b>Pendientes de aprobar</b></p>
     <p>
       A los 3 días sin respuesta la tarjeta muestra «⚠ N días sin respuesta». Cada día Odoo prepara <strong>un solo recordatorio</strong> por petición (texto en A1), que queda en la cola de aprobación (D1).
       El botón <strong>Reenviar petición</strong> manda la petición completa a mano y reinicia el contador.
@@ -480,7 +481,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step">
     <h3>4.6 Si la agencia no contesta</h3>
-    <p class="where">Restagrup → <b>Presupuestos sin respuesta</b></p>
+    <p class="where">Restagrup → <b>Gestión</b> → <b>Presupuestos sin respuesta</b></p>
     <p>
       Lista los presupuestos enviados sin respuesta, con la fecha de servicio, los días que faltan, el último contacto y si ya se recordó. Cuando faltan los días fijados en A1 (14 por defecto), Odoo prepara un
       <strong>recordatorio a la agencia</strong> en la cola de aprobación (uno por presupuesto). Si la agencia avisa de que el grupo no viaja, usa <strong>Grupo no sale</strong> (caso C11).
@@ -532,7 +533,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step long">
     <h3>5.5 Pagos y bono de servicio <span class="dev">Solo en desarrollo</span></h3>
-    <p class="where">Presupuesto → <b>Marcar como pagado</b> · <b>Desmarcar pago</b> · <b>Bono de agencia</b> · Restagrup → <b>Pagos pendientes</b></p>
+    <p class="where">Presupuesto → <b>Marcar como pagado</b> · <b>Desmarcar pago</b> · <b>Bono de agencia</b> · Restagrup → <b>Pagos</b> → <b>Pagos pendientes</b></p>
     <p>
       En <strong>Plazos de pago</strong> del presupuesto se calculan las fechas: pedir el pago, aviso si no hay pago, pagar a restaurantes y facturar antes de (según A9), con los textos editables. <strong>Pagos pendientes</strong> lista los pedidos
       confirmados sin cobrar por fecha del primer servicio. Al <strong>marcar como pagado</strong> (con fecha de pago) se habilita el <strong>bono de agencia</strong>, con el sello PAGADO y <strong>sin ningún precio</strong>; es el documento que viaja con el grupo.
@@ -577,7 +578,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step long">
     <h3>6.4 Avisar a los restaurantes de un grupo</h3>
-    <p class="where">Lead → <b>Avisar a restaurantes</b> · Restagrup → <b>Avisos enviados</b></p>
+    <p class="where">Lead → <b>Avisar a restaurantes</b> · Restagrup → <b>Correos</b> → <b>Avisos enviados</b></p>
     <div class="note">
       <strong>Para qué sirve:</strong> cualquier aviso general a los restaurantes de un grupo ya cerrado, sin tocar el
       presupuesto. Por ejemplo: <em>«Finalmente son 40 comensales»</em>, <em>«Hay dos celíacos y un alérgico al
@@ -705,7 +706,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step">
     <h3>D1. Pendientes de aprobar</h3>
-    <p class="where">Restagrup → <b>Pendientes de aprobar</b></p>
+    <p class="where">Restagrup → <b>Correos</b> → <b>Pendientes de aprobar</b></p>
     <p>
       Con el modo «Con aprobación», los correos que genera el sistema <strong>no salen solos</strong>. Cada uno tiene un tipo — <em>Recordatorio a restaurante, Petición de datos de ficha, Petición de datos a la agencia, Recordatorio a la agencia, Aviso de grupo cancelado</em> —,
       un motivo y estado (Pendiente, Enviado, Descartado, Error). Abre uno: el mensaje es <strong>editable antes de aprobar</strong>. Pulsa <strong>Aprobar y enviar</strong> o <strong>Descartar</strong>. Si al aprobar ya no procede (por ejemplo, el restaurante ya respondió o ya se le recordó), Odoo no lo envía: pasa a Descartado con el aviso «Ya no procede: la petición ha cambiado». Pasar el ajuste a <em>Automático</em> los envía solos.
@@ -716,14 +717,14 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step">
     <h3>D2. Clientes</h3>
-    <p class="where">Restagrup → <b>Clientes</b></p>
+    <p class="where">Restagrup → <b>Contactos</b> → <b>Agencias</b></p>
     <p>Un grupo por fila: eventos, restaurantes elegidos (con su evento), total presupuestado (sin IVA), hojas de servicio confirmadas N/M y avisos sin respuesta. Al abrir una fila se llega al lead con sus pestañas Eventos y Avisos.</p>
     <img src="capturas/o01-10-menu-clientes.jpg" loading="lazy">
   </div>
 
   <div class="step long">
     <h3>D3. Actividad IA</h3>
-    <p class="where">Restagrup → <b>Actividad IA</b> → <b>Panel</b> y <b>Registro</b></p>
+    <p class="where">Restagrup → <b>Configuración</b> → <b>Actividad IA</b> → <b>Panel</b> y <b>Registro</b></p>
     <p>
       El <strong>Panel</strong> resume los últimos 7 días (correos procesados, propuestas revisadas, % confirmadas sin corregir, errores) y los correos pendientes de aprobar ahora, con botones: <em>Ver toda la actividad, Ver propuestas revisadas, Ver errores, Ver pendientes de aprobar</em>.
       El <strong>Registro</strong> guarda cada propuesta de la IA: acción, tipo, estado (pendiente de revisar, confirmado, corregido, descartado, automático sin revisión, error), proveedor y modelo, texto leído, propuesta, quién la revisó y cuándo; <strong>Abrir el origen</strong> lleva al lead, búsqueda o correo.
@@ -737,7 +738,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step">
     <h3>D4. Correos por revisar</h3>
-    <p class="where">Restagrup → <b>Correos por revisar</b></p>
+    <p class="where">Restagrup → <b>Correos</b> → <b>Correos por revisar</b></p>
     <p>
       Los correos que la IA no clasificó como petición nueva y no pudo enlazar a un grupo: <em>Cambio de un grupo, Respuesta de agencia, Factura, Incidencia, Otro</em>, con remitente, asunto y un resumen de la IA. Decide qué hacer con cada uno:
       <strong>Marcar como revisado</strong> o, si en realidad es una petición, <strong>Crear lead</strong>. No crean nada por sí solos.
@@ -746,7 +747,7 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
 
   <div class="step">
     <h3>D5. Listas por fase y por documento <span class="dev">Solo en desarrollo</span></h3>
-    <p class="where">Restagrup → <b>Peticiones</b> · <b>Presupuestos</b> · <b>Expedientes</b> · <b>Terminados</b> · <b>Pagos pendientes</b></p>
+    <p class="where">Restagrup → <b>Gestión</b> → <b>Peticiones</b> · <b>Presupuestos</b> · <b>Expedientes</b> · <b>Terminados</b> · <b>Pagos pendientes</b></p>
     <p>Cada lista muestra documento (PET/PRE/EXP + número), agencia, referencia del grupo, nº de servicios, fecha y población del primer servicio, restaurante, comensales, comercial y estado. Pagos pendientes añade las fechas de pago.</p>
     <img src="capturas/demo-16-expedientes.jpg" loading="lazy">
   </div>
@@ -758,14 +759,13 @@ h2.part-title,h3.phase{scroll-margin-top:12px}
   <div class="step long">
     <h3>E1. Menús del módulo</h3>
     <table>
-      <tr><th>Menú (Restagrup →)</th><th>Para qué</th></tr>
-      <tr><td>Restaurantes · Buscar restaurantes · Menús</td><td>Fichas, búsquedas y menús por restaurante</td></tr>
-      <tr><td>Peticiones · Presupuestos · Expedientes · Terminados · Pagos pendientes <span class="dev">Solo en desarrollo</span></td><td>Listas por fase del grupo y cobros</td></tr>
-      <tr><td>Clientes</td><td>Resumen de cada grupo</td></tr>
-      <tr><td>Pendientes de aprobar · Presupuestos sin respuesta · Correos por revisar · Actividad IA (Panel, Registro)</td><td>Control (parte D)</td></tr>
-      <tr><td>Avisos enviados · Plantillas de aviso</td><td>Avisos a restaurantes</td></tr>
-      <tr><td>Tipos de evento · Motivos de cancelación</td><td>Listas ampliables</td></tr>
-      <tr><td>Baremos de precio estimado · Cortafuegos <span class="dev">Solo en desarrollo</span></td><td>Configuración de negocio</td></tr>
+      <tr><th>Desplegable (Restagrup →)</th><th>Entradas</th><th>Para qué</th></tr>
+      <tr><td><strong>Gestión</strong></td><td>Peticiones · Presupuestos · Expedientes · Terminados · Presupuestos sin respuesta</td><td>Listas por fase del grupo</td></tr>
+      <tr><td><strong>Contactos</strong></td><td>Agencias · Restaurantes · Menús · Buscar restaurantes</td><td>Fichas, búsquedas y menús por restaurante</td></tr>
+      <tr><td><strong>Pagos</strong></td><td>Pagos pendientes · Pagos a restaurantes</td><td>Cobros a agencias y pagos a restaurantes</td></tr>
+      <tr><td><strong>Correos</strong></td><td>Pendientes de aprobar · Correos por revisar · Avisos enviados</td><td>Control (parte D) y avisos a restaurantes</td></tr>
+      <tr><td><strong>Estadísticas</strong></td><td>—</td><td>Beneficio y resumen de los grupos</td></tr>
+      <tr><td><strong>Configuración</strong> <span class="dev">Administración</span></td><td>Plantillas de correo y de aviso · Motivos de cancelación · Tipos de servicio · Baremos de precio estimado · Origen de las agencias · Cortafuegos · Avisos · Actividad IA (Panel, Registro)</td><td>Listas ampliables y configuración de negocio</td></tr>
     </table>
   </div>
 
